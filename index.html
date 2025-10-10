@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMARTVILLAGE - Griya Melati Mas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+</head>
+<body>
+    <!-- Halaman Login -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>SMARTVILLAGE</h1>
+                <p>Perumahan Griya Melati Mas</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+                <div id="loginError" class="error-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Halaman Utama -->
+    <div id="mainPage" class="page">
+        <header class="main-header">
+            <div class="header-content">
+                <h1>SMARTVILLAGE</h1>
+                <p>Perumahan Griya Melati Mas</p>
+                <div class="header-controls">
+                    <div id="mqttStatus" class="status-indicator">
+                        <span class="status-dot"></span>
+                        <span class="status-text">MQTT Offline</span>
+                    </div>
+                    <button id="logoutBtn" class="logout-btn">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Bagian Data Sensor -->
+            <section class="sensor-section">
+                <div class="section-header">
+                    <h2>Data Sensor</h2>
+                    <button id="addSensorBtn" class="add-btn">Add Sensor</button>
+                </div>
+                <div id="sensorContainer" class="sensor-container">
+                    <!-- Sensor cards akan ditambahkan di sini -->
+                </div>
+            </section>
+
+            <!-- Bagian Saklar -->
+            <section class="switch-section">
+                <div class="section-header">
+                    <h2>Saklar Kontrol</h2>
+                    <button id="addSwitchBtn" class="add-btn">Add Switch</button>
+                </div>
+                <div id="switchContainer" class="switch-container">
+                    <!-- Switch cards akan ditambahkan di sini -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Add Sensor -->
+    <div id="sensorModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Tambah Sensor Baru</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="sensorForm" class="modal-form">
+                <div class="form-group">
+                    <label for="sensorName">Nama Sensor</label>
+                    <input type="text" id="sensorName" name="sensorName" required>
+                </div>
+                <div class="form-group">
+                    <label for="sensorTopic">Topic MQTT</label>
+                    <input type="text" id="sensorTopic" name="sensorTopic" required>
+                </div>
+                <div class="form-group">
+                    <label for="sensorIcon">Icon Sensor</label>
+                    <select id="sensorIcon" name="sensorIcon" required>
+                        <option value="temperature">Suhu Lingkungan</option>
+                        <option value="humidity">Kelembaban</option>
+                        <option value="wind">Kecepatan Angin</option>
+                        <option value="water-level">Level Air Sungai</option>
+                        <option value="water-tank">Level Air Torn</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn">Batal</button>
+                    <button type="submit" class="submit-btn">Tambah Sensor</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Add Switch -->
+    <div id="switchModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Tambah Saklar Baru</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="switchForm" class="modal-form">
+                <div class="form-group">
+                    <label for="switchName">Nama Saklar</label>
+                    <input type="text" id="switchName" name="switchName" required>
+                </div>
+                <div class="form-group">
+                    <label for="switchTopic">Topic MQTT</label>
+                    <input type="text" id="switchTopic" name="switchTopic" required>
+                </div>
+                <div class="form-group">
+                    <label for="onPayload">Payload ON</label>
+                    <input type="text" id="onPayload" name="onPayload" required>
+                </div>
+                <div class="form-group">
+                    <label for="offPayload">Payload OFF</label>
+                    <input type="text" id="offPayload" name="offPayload" required>
+                </div>
+                <div class="form-group">
+                    <label for="indicatorTopic">Topic Indikator (Opsional)</label>
+                    <input type="text" id="indicatorTopic" name="indicatorTopic">
+                </div>
+                <div class="form-group">
+                    <label for="indicatorOn">Payload Indikator ON</label>
+                    <input type="text" id="indicatorOn" name="indicatorOn">
+                </div>
+                <div class="form-group">
+                    <label for="indicatorOff">Payload Indikator OFF</label>
+                    <input type="text" id="indicatorOff" name="indicatorOff">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn">Batal</button>
+                    <button type="submit" class="submit-btn">Tambah Saklar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
