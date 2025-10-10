@@ -1,8 +1,8 @@
 // Konfigurasi MQTT
 const MQTT_CONFIG = {
     broker: '141.11.160.14',
-    port: 2020,
-    protocol: 'ws',
+    port: 2021,
+    protocol: 'tcp',
     clientId: 'smartvillage_' + Math.random().toString(16).substring(2, 8),
     username: '', // Tambahkan jika diperlukan
     password: '', // Tambahkan jika diperlukan
@@ -149,7 +149,7 @@ function connectToMQTT() {
 
         console.log('Attempting MQTT connection to:', `ws://${MQTT_CONFIG.broker}:${MQTT_CONFIG.port}${MQTT_CONFIG.path || ''}`);
         
-        appState.mqttClient = mqtt.connect(`ws://${MQTT_CONFIG.broker}:${MQTT_CONFIG.port}${MQTT_CONFIG.path}`, mqttOptions);
+        appState.mqttClient = mqtt.connect(`${MQTT_CONFIG.broker}:${MQTT_CONFIG.port}${MQTT_CONFIG.path}`, mqttOptions);
         
         appState.mqttClient.on('connect', () => {
             console.log('✅ Successfully connected to MQTT broker');
